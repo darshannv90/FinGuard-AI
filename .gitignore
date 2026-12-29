@@ -21,12 +21,12 @@ __pycache__/
 /credit_risk_dataset.csv
 
 # Trained model artifacts
-/models/*.joblib
+#/models/*.joblib
 /models/*.pkl
 /models/*.pickle
 /models/*.model
 /models/*.onnx
-*.joblib
+#*.joblib
 *.pickle
 
 # Temporary files, logs, and common tool caches
