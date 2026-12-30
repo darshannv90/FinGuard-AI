@@ -61,7 +61,7 @@ def _cached_model(
 	return load_best_model_bundle(dataset, models_dir=models_directory)
 
 
-def load_dashboard_model(dataset: str) -> Any:
+def load_dashboard_model(dataset: str,model_dir: str ,mtime_ns: int, size: int) -> Any:
 	"""Load and cache the selected model, refreshing after the artifact changes."""
 	normalized_dataset = dataset.strip().lower()
 	if normalized_dataset not in {"fraud", "loan"}:
