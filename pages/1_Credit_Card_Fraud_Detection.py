@@ -32,6 +32,10 @@ uploaded_file = st.file_uploader(
 if uploaded_file is not None:
 	try:
 		transaction_frame = read_uploaded_csv(uploaded_file)
+		# Downcast float64 to float32 to reduce memory footprint
+		float64_cols = transaction_frame.select_dtypes(include="float64").columns.tolist()
+		if float64_cols:
+			transaction_frame[float64_cols] = transaction_frame[float64_cols].astype("float32")
 	except DatasetLoadError as error:
 		st.error(str(error))
 		st.stop()
@@ -39,6 +43,10 @@ else:
 	try:
 		with st.spinner("Loading credit-card transaction data..."):
 			transaction_frame = load_dashboard_dataset("fraud")
+			# Downcast float64 to float32 to reduce memory footprint
+			float64_cols = transaction_frame.select_dtypes(include="float64").columns.tolist()
+			if float64_cols:
+				transaction_frame[float64_cols] = transaction_frame[float64_cols].astype("float32")
 	except DatasetLoadError as error:
 		st.warning(
 			f"{error} Add `creditcard.csv` under `{RAW_DATA_DIR}` or upload a CSV above."
@@ -127,7 +135,7 @@ if bundle is not None:
 		status = st.status("Scoring transactions with the saved model", expanded=True)
 		try:
 			predictions = bundle.predict(model_inputs)
-			scores = np.asarray(bundle.predict_scores(model_inputs), dtype=float)
+			scores = np.asarray(bundle.predict_scores(model_inputs), dtype=np.float32)
 			if len(predictions) != len(transaction_frame) or not np.isfinite(scores).all():
 				raise ValueError("The saved model returned invalid prediction output.")
 			result_frame = transaction_frame.copy(deep=True)
