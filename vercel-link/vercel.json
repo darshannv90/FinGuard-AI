@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "destination": "https://finguard-ai-1-0qn5.onrender.com",
+      "permanent": false
+    }
+  ]
+}
