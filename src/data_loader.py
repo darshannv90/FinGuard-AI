@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 import pandas as pd
-
+import os
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RAW_DATA_DIR = PROJECT_ROOT / "data" / "raw"
@@ -77,7 +77,7 @@ def _get_spec(dataset_name: str) -> DatasetSpec:
 def _read_csv(source: Any, spec: DatasetSpec, source_name: str) -> pd.DataFrame:
 	try:
 		validate_csv_headers(source, source_name)
-		frame = pd.read_csv(source, low_memory=False)
+		frame = pd.read_csv(source, low_memory=False,nrows=int(os.getenv("MAX_ROWS","0")) or None)
 	except DatasetLoadError:
 		raise
 	except pd.errors.EmptyDataError as error:
